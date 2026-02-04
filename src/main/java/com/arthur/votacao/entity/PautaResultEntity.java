@@ -1,6 +1,7 @@
 package com.arthur.votacao.entity;
 
 import jakarta.persistence.*;
+import lombok.*;
 
 import java.time.LocalDateTime;
 
@@ -14,6 +15,11 @@ import java.time.LocalDateTime;
         )
     }
 )
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class PautaResultEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "RESULTADO_PAUTA_SEQ")

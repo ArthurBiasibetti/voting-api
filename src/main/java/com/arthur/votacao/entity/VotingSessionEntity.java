@@ -1,11 +1,17 @@
 package com.arthur.votacao.entity;
 
 import jakarta.persistence.*;
+import lombok.*;
 
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "SESSAO_VOTACAO")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class VotingSessionEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "SESSAO_VOTACAO_SEQ")
