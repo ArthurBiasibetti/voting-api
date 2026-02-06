@@ -7,4 +7,7 @@ import java.util.Optional;
 
 public interface VotingSessionRepository extends JpaRepository<VotingSessionEntity, Long> {
 
+    boolean existsByPautaId(Long pautaId);
+
+    Optional<VotingSessionEntity> findByPautaId(Long pautaId);
 }
