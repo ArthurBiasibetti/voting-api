@@ -1,9 +1,10 @@
 package com.arthur.votacao.entity;
 
+import com.arthur.votacao.enums.VoteValueEnum;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 
 @Entity
 @Table(
@@ -11,7 +12,7 @@ import java.time.LocalDateTime;
     uniqueConstraints = {
         @UniqueConstraint(
             name = "UK_VOTO_SESSAO_CPF",
-            columnNames = {"SESSAO_ID", "CPF"}
+            columnNames = {"ASSOCIADO_CPF", "CPF"}
         )
     }
 )
@@ -22,25 +23,26 @@ import java.time.LocalDateTime;
 @Builder
 public class VoteEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "VOTO_SEQ")
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "SEQ_VOTO")
     @SequenceGenerator(
-        name = "VOTO_SEQ",
-        sequenceName = "VOTO_SEQ",
+        name = "SEQ_VOTO",
+        sequenceName = "SEQ_VOTO",
         allocationSize = 1
     )
     @Column(name = "ID")
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "SESSAO_ID")
-    private VotingSessionEntity session;
+    @JoinColumn(name = "PAUTA_ID")
+    private PautaEntity pauta;
 
-    @Column(name = "CPF")
-    private String cpf;
+    @Column(name = "ASSOCIADO_CPF")
+    private String associateCpf;
 
-    @Column(name = "VOTO")
-    private String vote;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "VOTO", nullable = false)
+    private VoteValueEnum vote;
 
-    @Column(name = "VOTADO_EM")
-    private LocalDateTime votedAt;
+    @Column(name = "CRIADO_EM")
+    private OffsetDateTime votedAt;
 }
