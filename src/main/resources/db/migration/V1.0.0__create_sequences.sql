@@ -15,3 +15,9 @@ CREATE SEQUENCE seq_voto
     INCREMENT BY 1
     NOCACHE
     NOCYCLE;
+
+CREATE SEQUENCE seq_resultado_pauta
+    START WITH 1
+    INCREMENT BY 1
+    NOCACHE
+    NOCYCLE;
