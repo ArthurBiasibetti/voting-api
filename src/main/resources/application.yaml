@@ -5,6 +5,25 @@ spring:
   application:
     name: votacao
 
+  kafka:
+    consumer:
+      group-id: pauta-result-consumer
+      auto-offset-reset: earliest
+
+      key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+
+      properties:
+        spring.deserializer.key.delegate.class: org.apache.kafka.common.serialization.StringDeserializer
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+
+        spring.json.trusted.packages: "com.arthur.votacao.dto.event"
+        spring.json.value.default.type: "com.arthur.votacao.dto.event.VoteCreatedEventDTO"
+        spring.json.fail-on-unknown-properties: false
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
   datasource:
     url: jdbc:oracle:thin:@localhost:1521:XE
     username: votacao
