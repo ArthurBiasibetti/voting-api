@@ -3,7 +3,7 @@ package com.arthur.votacao.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 
 @Entity
 @Table(
@@ -22,13 +22,13 @@ import java.time.LocalDateTime;
 @Builder
 public class PautaResultEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "RESULTADO_PAUTA_SEQ")
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "SEQ_RESULTADO_PAUTA")
     @SequenceGenerator(
-        name = "RESULTADO_PAUTA_SEQ",
-        sequenceName = "RESULTADO_PAUTA_SEQ",
+        name = "SEQ_RESULTADO_PAUTA",
+        sequenceName = "SEQ_RESULTADO_PAUTA",
         allocationSize = 1
     )
-    @Column(name = "ID")
+    @Column(name = "PAUTA_ID")
     private Long id;
 
     @OneToOne(fetch = FetchType.LAZY)
@@ -41,9 +41,6 @@ public class PautaResultEntity {
     @Column(name = "TOTAL_NAO")
     private Long totalNo;
 
-    @Column(name = "RESULTADO")
-    private String result;
-
-    @Column(name = "APURADO_EM")
-    private LocalDateTime determinedAt;
+    @Column(name = "ATUALIZADO_EM")
+    private OffsetDateTime updatedAt;
 }
