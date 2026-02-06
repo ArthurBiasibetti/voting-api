@@ -3,7 +3,8 @@ package com.arthur.votacao.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.time.LocalDateTime;
+import java.time.Duration;
+import java.time.OffsetDateTime;
 
 @Entity
 @Table(name = "SESSAO_VOTACAO")
@@ -14,25 +15,31 @@ import java.time.LocalDateTime;
 @Builder
 public class VotingSessionEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "SESSAO_VOTACAO_SEQ")
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "SEQ_SESSAO_VOTACAO")
     @SequenceGenerator(
-        name = "SESSAO_VOTACAO_SEQ",
-        sequenceName = "SESSAO_VOTACAO_SEQ",
+        name = "SEQ_SESSAO_VOTACAO",
+        sequenceName = "SEQ_SESSAO_VOTACAO",
         allocationSize = 1
     )
     @Column(name = "ID")
     private Long id;
 
     @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "PAUTA_ID")
+    @JoinColumn(name = "PAUTA_ID", nullable = false, unique = true)
     private PautaEntity pauta;
 
-    @Column(name = "INICIO")
-    private LocalDateTime startDate;
+    @Column(name = "INICIO", nullable = false)
+    private OffsetDateTime startTime;
 
-    @Column(name = "FIM")
-    private LocalDateTime endDate;
+    @Column(name = "FIM", nullable = false)
+    private OffsetDateTime endTime;
 
-    @Column(name = "ATIVA")
-    private Boolean active;
+    public String getTimeRemainingSeconds() {
+        OffsetDateTime now = OffsetDateTime.now();
+        if (endTime.isAfter(now)) {
+            return String.valueOf(Duration.between(now, endTime).getSeconds());
+        } else {
+            return "0";
+        }
+    }
 }
